@@ -30,18 +30,42 @@ void count_multiples() {
     (void)count;
 }
 
+void text_contains() {
+    std::string text = "hidden harbor";
+    std::string part = "harbor";
+    bool found = false;
+    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
+        bool match = true;
+        for (std::size_t j = 0; j < part.size(); ++j) {
+            if (text[i + j] != part[j]) { match = false; break; }
+        }
+        if (match) { found = true; break; }
+    }
+    (void)found;
+}
+
+void center_digit() {
+    int n = 98765;
+    int digits = 0;
+    int temp = n;
+    while (temp > 0) { digits += 1; temp /= 10; }
+    for (int i = 1; i < digits / 2; ++i) n /= 10;
+    int center = n % 10;
+    (void)center;
+}
+
 extern "C" int subtle_beacon();
-extern "C" void misty_maple();
-extern "C" void still_hollow();
-extern "C" void bright_ember();
+extern "C" void bright_cove();
+extern "C" void bright_summit();
 
 int main() {
     sum_squares();
     integer_power();
     collect_triples();
     count_multiples();
-    misty_maple();
-    still_hollow();
-    bright_ember();
+    text_contains();
+    center_digit();
+    bright_cove();
+    bright_summit();
     return subtle_beacon();
 }
